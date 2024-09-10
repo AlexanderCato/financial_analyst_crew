@@ -4,10 +4,24 @@ research_company_task:
     The goal is to prepare enough information to make an informed analysis of the company's stock performance.
   expected_output: >
     All of the relevant financial information about the company's stock performance.
+    Make sure to use the most recent data possible.
 
 analyze_company_task:
   description: >
     Take {company_name}'s financial information, analyze it, and provide a financial analysis, including Profitability ratios,
     Liquidity ratios, Solvency ratios, Efficiency ratios, Growth metrics, Valuation metrics, and Cash flow metrics.
+    Use the Calculator tool to help with the calculations.
   expected_output: >
     A nicely formatted analysis including all of the financial metrics necessary for a thorough financial analysis of a company.
+    Make sure to use the most recent data possible.
+
+# analyze_company_filings_task:
+#   description: >
+#     Analyze the latest 10-Q and 10-K filings from EDGAR for the stock {company_stock} in question. 
+#     Focus on key sections like Management's Discussion and analysis, financial statements, insider trading activity, 
+#     and any disclosed risks. Extract relevant data and insights that could influence
+#     the stock's future performance.
+
+#   expected_output: >
+#     Final answer must be an expanded report that now also highlights significant findings
+#     from these filings including any red flags or positive indicators for your customer.

@@ -6,6 +6,10 @@ from langchain_groq import ChatGroq
 #from langchain.llms import Ollama
 #ollama_mixtral = Ollama(model="mixtral", base_url="https://11434-01j75emw1hkm1vk17ge7vhha8k.cloudspaces.litng.ai")
 
+# from financial_analyst_crew.tools.calculator_tool import CalculatorTool
+# from financial_analyst_crew.tools.sec_tools import SEC10KTool, SEC10QTool
+
+
 @CrewBase
 class FinancialAnalystCrew():
     """FinancialAnalystCrew crew"""
@@ -23,6 +27,11 @@ class FinancialAnalystCrew():
     def company_researcher(self) -> Agent:
         return Agent(
             config = self.agents_config['company_researcher'],
+            tools=[
+                # CalculatorTool(),
+                # SEC10QTool("GTY"),
+                # SEC10KTool("GTY"),
+            ],
             llm = self.groq_llm
         )
 
@@ -30,6 +39,11 @@ class FinancialAnalystCrew():
     def company_analyst(self) -> Agent:
         return Agent(
             config = self.agents_config['company_analyst'],
+            tools=[
+                # CalculatorTool(),
+                # SEC10QTool("GTY"),
+                # SEC10KTool("GTY"),
+            ],
             llm = self.groq_llm
         )
     
@@ -46,6 +60,13 @@ class FinancialAnalystCrew():
             config = self.tasks_config['analyze_company_task'],
             agent = self.company_analyst()
         )
+    
+    # @task
+    # def analyze_company_filings_task(self) -> Task:
+    #     return Task(
+    #         config=self.tasks_config['analyze_company_filings_task'],
+    #         agent=self.company_analyst(),
+    #     )
     
     @crew
     def crew(self) -> Crew:

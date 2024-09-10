@@ -6,7 +6,9 @@ from financial_analyst_crew.crew import FinancialAnalystCrew
 
 def run():
     inputs = {
+        # 'query': 'Most recent filings',
         'company_name': 'Tesla',
+        'company_stock': 'TSLA',
     }
     FinancialAnalystCrew().crew().kickoff(inputs=inputs)
 
