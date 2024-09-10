@@ -7,8 +7,8 @@ from financial_analyst_crew.crew import FinancialAnalystCrew
 def run():
     inputs = {
         # 'query': 'Most recent filings',
-        'company_name': 'Tesla',
-        'company_stock': 'TSLA',
+        'company_name': 'Apple',
+        'company_stock': 'AAPL',
     }
     FinancialAnalystCrew().crew().kickoff(inputs=inputs)
 
